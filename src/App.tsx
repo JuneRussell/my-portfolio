@@ -35,6 +35,7 @@ import room10 from './assets/RoomLink/Screenshot 2026-07-11 165915.png'
 import room11 from './assets/RoomLink/Screenshot 2026-07-11 165925.png'
 import room12 from './assets/RoomLink/Screenshot 2026-07-11 165936.png'
 import room13 from './assets/RoomLink/Screenshot 2026-07-11 165944.png'
+import ciscoCertImg from './assets/Screenshot 2026-07-17 114746.png'
 
 import './App.css'
 
@@ -58,6 +59,7 @@ interface Project {
 function App() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
   const [currentSlideIndex, setCurrentSlideIndex] = useState<number>(0)
+  const [activeCertImage, setActiveCertImage] = useState<string | null>(null)
   
   // Contact Form State
   const [formName, setFormName] = useState('')
@@ -148,6 +150,26 @@ function App() {
     }
   ]
 
+  interface Certification {
+    id: number;
+    title: string;
+    issuer: string;
+    date: string;
+    skills: string[];
+    image?: string;
+  }
+
+  const certifications: Certification[] = [
+    {
+      id: 1,
+      title: "CCNA: Switching, Routing, and Wireless Essentials",
+      issuer: "Cisco Networking Academy • Davao del Norte State College",
+      date: "November 21, 2025",
+      skills: ["Routing & Switching", "Wireless Networks", "VLANs & Security"],
+      image: ciscoCertImg
+    }
+  ]
+
   const openModal = (project: Project) => {
     setSelectedProject(project)
     setCurrentSlideIndex(0)
@@ -235,10 +257,19 @@ function App() {
               <li><a href="#work">Work</a></li>
               <li><a href="#about">About</a></li>
               <li><a href="#services">Services</a></li>
+              <li><a href="#certifications">Certifications</a></li>
               <li><a href="#contact">Contact</a></li>
             </ul>
           </nav>
-          <a href="#contact" className="btn-talk">Let's Talk</a>
+          <div className="header-right">
+            <a href="#contact" className="btn-talk">Let's Talk</a>
+            <a href="https://github.com/JuneRussell" target="_blank" rel="noopener noreferrer" className="github-header-link">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+              </svg>
+              <span>JuneRussell</span>
+            </a>
+          </div>
         </div>
       </header>
 
@@ -383,6 +414,49 @@ function App() {
           </div>
         </section>
 
+        {/* Certifications Section */}
+        <section className="certifications-section" id="certifications">
+          <div className="section-header">
+            <div>
+              <div className="section-subtitle">Credentials & Achievements</div>
+              <h2 className="section-title">Professional Certifications</h2>
+            </div>
+          </div>
+
+          <div className="certifications-grid">
+            {certifications.map((cert) => (
+              <div 
+                key={cert.id} 
+                className={`cert-card ${cert.image ? 'has-image' : ''}`}
+                onClick={() => cert.image && setActiveCertImage(cert.image)}
+                style={cert.image ? { cursor: 'pointer' } : undefined}
+              >
+                <div className="cert-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                </div>
+                <div className="cert-content">
+                  <span className="cert-date">{cert.date}</span>
+                  <h3 className="cert-title">{cert.title}</h3>
+                  <p className="cert-issuer">{cert.issuer}</p>
+                  
+                  {cert.image && (
+                    <div className="cert-view-badge">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" style={{ marginRight: '0.25rem' }}><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                      View Certificate
+                    </div>
+                  )}
+                  
+                  <div className="cert-skills">
+                    {cert.skills.map((skill, idx) => (
+                      <span key={idx} className="skill-tag">{skill}</span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
         {/* Contact Section */}
         <section className="contact-section" id="contact">
           <div className="contact-grid">
@@ -487,7 +561,7 @@ function App() {
             © {new Date().getFullYear()} June Russell N. Patris. All rights reserved.
           </div>
           <div className="footer-socials">
-            <a href="https://github.com/junerussellpatris" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://github.com/JuneRussell" target="_blank" rel="noreferrer">GitHub</a>
             <a href="https://linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a>
           </div>
         </div>
@@ -563,6 +637,15 @@ function App() {
                 <p className="analyst-desc">{selectedProject.insights}</p>
               </div>
             </div>
+          </div>
+        </div>
+      )}
+
+      {activeCertImage && (
+        <div className="modal-overlay" onClick={() => setActiveCertImage(null)}>
+          <div className="cert-modal-container" onClick={(e) => e.stopPropagation()}>
+            <button className="modal-close-btn" onClick={() => setActiveCertImage(null)}>✕</button>
+            <img src={activeCertImage} alt="Certificate" className="cert-modal-image" />
           </div>
         </div>
       )}
